@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% set title="Panel" %}
+{% set active="home" %}
+
+{% block content %}
+  <div class="card">
+    <div class="row">
+      <div class="pill">Toplam Araç: <b>{{ araclar|length }}</b></div>
+      <div class="pill">Kritik: <b>{{ kritik_sayi }}</b></div>
+      <div class="pill">Riskli: <b>{{ riskli_sayi }}</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Araç Listesi</h2>
+    <div class="tableWrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Plaka</th><th>KM</th><th>Son</th><th>Kalan</th><th>Durum</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in araclar %}
+          <tr class="{% if a.kalan <= 0 %}kritik{% elif a.kalan <= 1000 %}riskli{% else %}ok{% endif %}">
+            <td>
+              <!-- Plakaya tıklayınca KM Güncelle sayfasına plaka dolu gitsin -->
+              <button type="button" class="plaka-chip" onclick="secPlaka('{{ a.plaka }}')">
+                <b>{{ a.plaka }}</b>
+              </button>
+            </td>
+            <td>{{ a.mevcut_km }}</td>
+            <td>{{ a.son_bakim_km }}</td>
+            <td>{{ a.kalan }}</td>
+            <td>
+              {% if a.kalan <= 0 %}🔴
+              {% elif a.kalan <= 1000 %}🟠
+              {% else %}🟢
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+          {% if araclar|length == 0 %}
+          <tr><td colspan="5">Kayıt yok</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+ <div class="grid2">
+  <a class="bigBtn primary" href="/ekle">➕ Araç Ekle</a>
+  <a class="bigBtn primary" href="/ekle#km">🛠 KM Güncelle</a>
+</div>
+
+<div class="btnDivider"></div>
+
+<div class="grid2">
+  <a class="bigBtn primary" href="/ekle#bakim">✅ Bakım Yapıldı</a>
+  <a class="bigBtn primary" href="/gecmis">🧾 Geçmiş</a>
+</div>
+
+
+  <!-- ✅ Plaka autocomplete listesi (datalist) -->
+  <datalist id="plakaListesi">
+    {% for a in araclar %}
+      <option value="{{ a.plaka }}"></option>
+    {% endfor %}
+  </datalist>
+
+  <script>
+    // Panelde plakaya tıklayınca /ekle#km sayfasına plaka ile git
+    function secPlaka(plaka){
+      plaka = (plaka || "").toUpperCase().trim();
+      // plaka query ile gitsin
+      window.location.href = "/ekle#km?plaka=" + encodeURIComponent(plaka);
+    }
+  </script>
+{% endblock %}

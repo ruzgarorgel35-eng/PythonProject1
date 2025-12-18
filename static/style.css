@@ -1,0 +1,306 @@
+body {
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 400;
+}
+
+
+/* =======================
+   KURUMSAL TEMA (Navy)
+   ======================= */
+:root{
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e5e7eb;
+
+  --primary:#1f2a44;
+  --primary2:#0b1220;
+
+  --ok:#16a34a;
+  --warn:#f59e0b;
+  --bad:#dc2626;
+
+  --soft:#eef2ff;
+  --shadow: 0 10px 24px rgba(15,23,42,.08);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* =======================
+   APP LAYOUT
+   ======================= */
+.app{ padding-bottom: 84px; } /* tabbar boşluğu */
+
+.appTop{
+  position: sticky; top:0; z-index:10;
+  background: rgba(246,247,251,.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 14px 10px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+
+.appTitle{
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: .2px;
+}
+
+.topBtn{
+  text-decoration:none;
+  font-weight: 800;
+  background: var(--primary2);
+  color:#fff;
+  padding:10px 12px;
+  border-radius: 12px;
+}
+
+.appBody{ padding: 12px 14px 0; }
+
+/* =======================
+   KARTLAR
+   ======================= */
+.card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+.card h2{
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.row{ display:flex; gap:10px; flex-wrap:wrap; }
+.pill{
+  background: var(--soft);
+  border: 1px solid #dbe4ff;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+/* =======================
+   BUTONLAR
+   ======================= */
+.grid2{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:10px;
+  margin-top: 12px;
+}
+.bigBtn{
+  display:block;
+  text-decoration:none;
+  text-align:center;
+  border-radius: 14px;
+  padding: 12px 12px;
+
+  font-size: 14px;      /* ⬅ yazı küçüldü */
+  font-weight: 600;     /* ⬅ inceldi */
+  letter-spacing: .2px; /* ⬅ kurumsal hissiyat */
+
+  border: 1px solid transparent;
+}
+
+
+.bigBtn.primary{
+  background: var(--primary);
+  color:#fff;
+}
+.bigBtn.primary:hover{ filter: brightness(.97); }
+
+.bigBtn.secondary{
+  background:#fff;
+  color: var(--primary);
+  border-color: var(--border);
+}
+.bigBtn.secondary:hover{ background:#f8fafc; }
+
+.bigBtn.danger{
+  background:#fff;
+  color: var(--bad);
+  border-color:#fecaca;
+}
+.bigBtn.danger:hover{ background:#fff1f2; }
+
+/* =======================
+   FORM
+   ======================= */
+.form input{
+  width:100%;
+  padding: 12px 12px;
+  margin: 6px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 16px;
+  outline: none;
+}
+.form input:focus{
+  border-color:#c7d2fe;
+  box-shadow: 0 0 0 4px rgba(99,102,241,.15);
+}
+
+button{
+  width:100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 14px;
+  cursor:pointer;
+  background: var(--primary);
+  color:#fff;
+  font-weight: 900;
+  font-size: 16px;
+}
+button:hover{ filter: brightness(.97); }
+
+/* =======================
+   TABLO
+   ======================= */
+.tableWrap{
+  overflow:auto;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+table{
+  width:100%;
+  border-collapse: collapse;
+  min-width: 650px;
+  background:#fff;
+}
+
+th, td{
+  padding: 12px 10px;
+  border-bottom: 1px solid #f1f5f9;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+th{
+  background:#f8fafc;
+  color: var(--muted);
+  font-weight: 900;
+  position: sticky;
+  top:0;
+}
+
+tr.kritik{ background: #fff1f2; }
+tr.riskli{ background: #fffbeb; }
+tr.ok{ background: #f0fdf4; }
+
+/* =======================
+   TAB BAR (ALT MENÜ)
+   ======================= */
+.tabBar{
+  position: fixed; left:0; right:0; bottom:0; z-index: 20;
+  background: #ffffff;
+  border-top: 1px solid var(--border);
+  display:flex; justify-content:space-around;
+  padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+}
+
+.tab{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+
+  text-decoration:none;
+  color:#6b7280;
+
+  font-size:12px;     /* ⬅ yazı küçüldü */
+  font-weight:600;    /* ⬅ inceldi */
+}
+
+.tab span{
+  font-size:11px;     /* ⬅ ikon altı yazı */
+  letter-spacing:.2px;
+}
+
+.tab.active{
+  color:#111827;
+  background:#eef2ff;
+  border-radius:12px;
+}
+
+
+.tab{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  text-decoration:none;
+  color: var(--muted);
+  font-weight: 900;
+  padding: 10px 6px;
+  border-radius: 14px;
+}
+
+.tab span{ font-size: 12px; }
+.tab.active{
+  color: var(--primary2);
+  background: var(--soft);
+  border: 1px solid #dbe4ff;
+}
+
+/* küçük ekran */
+@media (max-width: 520px){
+  .grid2{ grid-template-columns: 1fr; }
+  table{ min-width: 520px; }
+}
+/* Buton ayırıcı çizgi */
+.btnDivider{
+  width: 100%;
+  height: 1px;
+  background: #e5e7eb; /* açık gri */
+  margin: 12px 0;
+}
+
+/* Genel metin */
+body {
+  font-size: 14px;
+}
+
+/* Başlık */
+h1, .appTitle {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Kart başlıkları */
+.card h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Tablo */
+table th {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+table td {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* Pill istatistikler */
+.pill {
+  font-size: 13px;
+  font-weight: 600;
+}

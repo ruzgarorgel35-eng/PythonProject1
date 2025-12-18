@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ title or "BakımTakip" }}</title>
+
+  <link rel="manifest" href="/static/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="appTop">
+      <div class="appTitle">{{ title or "BakımTakip" }}</div>
+      {% if top_right_href and top_right_text %}
+        <a class="topBtn" href="{{ top_right_href }}">{{ top_right_text }}</a>
+      {% endif %}
+    </header>
+
+    <section class="appBody">
+      {% block content %}{% endblock %}
+    </section>
+  </main>
+
+  <nav class="tabBar">
+    <a class="tab {% if active=='home' %}active{% endif %}" href="/">🏠<span>Panel</span></a>
+    <a class="tab {% if active=='add' %}active{% endif %}" href="/ekle">➕<span>Ekle</span></a>
+    <a class="tab {% if active=='history' %}active{% endif %}" href="/gecmis">🧾<span>Geçmiş</span></a>
+    <a class="tab {% if active=='settings' %}active{% endif %}" href="/ayarlar">⚙️<span>Ayarlar</span></a>
+  </nav>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/static/sw.js");
+    }
+  </script>
+</body>
+</html>

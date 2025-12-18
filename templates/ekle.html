@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% set title="Ekle / Güncelle" %}
+{% set active="add" %}
+
+{% block content %}
+  <div class="card" id="ekle">
+    <h2>Araç Ekle</h2>
+    <form method="post" action="/arac-ekle" class="form">
+      <input name="plaka" placeholder="Plaka (34ABC123)" required>
+      <input name="mevcut_km" placeholder="Mevcut KM" inputmode="numeric" required>
+      <input name="bakim_araligi" placeholder="Bakım Aralığı (KM)" inputmode="numeric" required>
+      <button type="submit">Kaydet</button>
+    </form>
+  </div>
+
+  <div class="card" id="km">
+    <h2>KM Güncelle</h2>
+    <form method="post" action="/km-guncelle" class="form">
+      <input name="plaka" id="km_plaka" list="plakaListesi" autocomplete="off" required>
+      <input name="yeni_km" placeholder="Yeni KM" inputmode="numeric" required>
+      <button type="submit">Güncelle</button>
+    </form>
+  </div>
+
+  <div class="card" id="bakim">
+    <h2>Bakım Yapıldı</h2>
+    <form method="post" action="/bakim-yapildi" class="form">
+     <input name="plaka" id="bakim_plaka" list="plakaListesi" autocomplete="off" required>
+      <button type="submit">Onayla</button>
+    </form>
+  </div>
+  <datalist id="plakaListesi">
+  {% for a in araclar %}
+    <option value="{{ a.plaka }}"></option>
+  {% endfor %}
+</datalist>
+
+<script>
+  function normalizePlaka(s){
+    return (s || "").toUpperCase().trim();
+  }
+
+  // URL'den plaka çek: /ekle#km?plaka=34ABC123
+  function getPlakaFromHash(){
+    const h = window.location.hash || "";
+    const idx = h.indexOf("?plaka=");
+    if (idx === -1) return "";
+    return decodeURIComponent(h.slice(idx + 7));
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const plaka = normalizePlaka(getPlakaFromHash());
+    if (!plaka) return;
+
+    const kmInput = document.getElementById("km_plaka");
+    if (kmInput){
+      kmInput.value = plaka;
+      kmInput.focus();
+    }
+
+    const bakimInput = document.getElementById("bakim_plaka");
+    if (bakimInput){
+      // istersen bakım alanına da doldursun:
+      // bakimInput.value = plaka;
+    }
+  });
+</script>
+
+
+{% endblock %}
+
