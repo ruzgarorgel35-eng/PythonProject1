@@ -4,5 +4,11 @@
         "mevcut_km": 55900,
         "son_bakim_km": 55900,
         "bakim_araligi": 10000
+    },
+    {
+        "plaka": "06 CUZ 5291",
+        "mevcut_km": 35000,
+        "son_bakim_km": 35000,
+        "bakim_araligi": 10000
     }
 ]
